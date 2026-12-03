@@ -35,3 +35,9 @@ def test_audit_index_is_used():
     _, audit = make()
     plan = " ".join(audit.explain("score"))
     assert "idx_audit_kind_ts" in plan
+
+
+def test_home_page_is_served():
+    c, _ = make()
+    r = c.get("/")
+    assert r.status_code == 200 and "RiskLens-AI" in r.text
