@@ -22,7 +22,7 @@ guardrail check before it is returned.
 * **Audit log** (`risklens/audit.py`). Every score and analysis is written to SQLite with a hash of the input,
   the outcome and details. Two indexes (kind and time, subject) back the lookups; a test checks the query plan
   uses them. It is SQLite, not PostgreSQL.
-* **API** (`risklens/api.py`, FastAPI): `POST /score`, `POST /analyze`, `GET /audit`.
+* **API** (`risklens/api.py`, FastAPI): `POST /score`, `POST /analyze`, `GET /audit`, and `GET /` with a small demo page. `api/index.py` and `vercel.json` let Vercel serve it. On Vercel the audit log is in memory per instance, so it resets between cold starts.
 
 ## Run it
 
@@ -38,7 +38,7 @@ Set `RISKLENS_DB=audit.db` to keep the audit log on disk (default is in memory).
 
 ## Tests
 
-21 tests: scoring rules, guardrail checks (fenced JSON, invented citations, bad levels), retry and fallback
+22 tests: scoring rules, guardrail checks (fenced JSON, invented citations, bad levels), retry and fallback
 behaviour, and the API round trip including the audit index.
 
 ## Limits
